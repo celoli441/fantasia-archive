@@ -1,0 +1,9 @@
+{
+  "name": "FANTASIA ARCHIVE",
+  "short_name": "FANTASIA",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#101d20",
+  "theme_color": "#172a29",
+  "lang": "ja"
+}

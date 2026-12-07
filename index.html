@@ -20,7 +20,7 @@
 </head>
 <body>
 <div class="app">
-<header><div><div class="logo">✦ FANTASIA ARCHIVE</div><div class="sub">THE LITTLE MUSEUM AT THE EDGE OF THE WORLD</div></div><span class="pill">PLAYABLE TEST v0.2</span></header>
+<header><div><div class="logo">✦ FANTASIA ARCHIVE</div><div class="sub">THE LITTLE MUSEUM AT THE EDGE OF THE WORLD</div></div><span class="pill">AUTO EXPEDITION v0.3</span></header>
 <div class="stats">
  <div class="stat"><small>GOLD</small><strong id="gold">120 G</strong></div>
  <div class="stat"><small>DISCOVERED</small><strong id="count">0 / 10</strong></div>
@@ -31,22 +31,22 @@
  <div class="hero"><div class="scene"><div class="moon"></div><div class="peak p1"></div><div class="peak p2"></div><div class="tree t1"></div><div class="tree t2"></div><div class="tree t3"></div><div class="house"><i class="door"></i></div><div class="scene-label">古代森林のほとり · DAY <span id="day">1</span></div></div><div class="hero-info"><div><b>辺境の小さな博物館</b><div class="muted">あなたの発見が、この場所の歴史になる。</div></div><span class="tag">LV.<span id="level">1</span></span></div></div>
  <div id="offline" class="notice" hidden></div>
  <div class="section">EXPLORATION REPORT <span class="muted">古代森林</span></div>
- <div class="panel"><div class="row"><b id="expTitle">探索隊は待機中</b><span class="tag" id="expStatus">READY</span></div><p class="muted" id="expText">探索に出発すると、時間経過で発見物を持ち帰ります。</p><div class="progress"><span id="expBar"></span></div><div class="row"><span class="muted" id="expTime">探索時間：30秒（テスト用）</span><button class="btn primary" data-action="explore">探索に出発</button></div></div>
+ <div class="panel"><div class="row"><b id="expTitle">探索隊は待機中</b><span class="tag" id="expStatus">READY</span></div><p class="muted" id="expText">探索に出発すると、時間経過で発見物を持ち帰ります。</p><div class="progress"><span id="expBar"></span></div><div class="row"><span class="muted" id="expTime">探索時間：30秒（テスト用）</span><button class="btn primary" data-action="explore">探索に出発</button></div><div class="row" style="margin-top:10px"><span class="muted" id="autoLabel">自動再出発：ON</span><button class="btn" data-action="toggleAuto" id="autoToggle">自動探索を停止</button></div></div>
  <div class="section">MUSEUM INCOME <span class="muted">自動で蓄積</span></div>
  <div class="panel"><div class="row"><div><div class="muted">未回収の入館料・売店収益</div><strong id="pending" style="font-size:22px;color:var(--gold)">0 G</strong></div><button class="btn primary" data-action="collect">回収する</button></div><div class="muted" id="rate">現在の収益：4 G / 時間</div></div>
  <div class="section">RECENT DISCOVERIES</div><div class="panel" id="recent" class="muted">まだ発見はありません。探索隊を送り出そう！</div>
 </section>
-<section id="explore" class="view"><div class="section">EXPEDITION <span class="muted">探索地域 1 / 5</span></div><div class="panel"><div style="font-size:34px;text-align:center;padding:8px">🌲 🦋 🌙</div><h3 style="color:var(--gold)">古代森林</h3><p class="muted">月明かりに照らされた深い森。小さな幻獣や不思議な鉱石が眠っている。</p><div class="row"><span class="muted">発見できる種類</span><b>10種類</b></div><div class="row"><span class="muted">探索時間</span><b>30秒（動作確認用）</b></div><button class="btn primary wide" data-action="explore">探索隊を派遣する</button></div><div class="panel muted">探索完了後、発見物が図鑑に登録されます。アプリを閉じても経過時間を計算します。</div></section>
+<section id="explore" class="view"><div class="section">EXPEDITION <span class="muted">探索地域 1 / 5</span></div><div class="panel"><div style="font-size:34px;text-align:center;padding:8px">🌲 🦋 🌙</div><h3 style="color:var(--gold)">古代森林</h3><p class="muted">月明かりに照らされた深い森。小さな幻獣や不思議な鉱石が眠っている。</p><div class="row"><span class="muted">発見できる種類</span><b>10種類</b></div><div class="row"><span class="muted">探索時間</span><b>30秒（動作確認用）</b></div><button class="btn primary wide" data-action="explore">探索隊を派遣する</button><button class="btn wide" data-action="toggleAuto" id="autoToggleExplore">自動探索を停止</button><p class="muted" id="autoExplain">自動探索ON：発見・報酬処理後、次の探索へ自動で出発します。</p></div><div class="panel muted">探索完了後、発見物が図鑑に登録されます。アプリを閉じても経過時間を計算します（オフライン進行は最大24時間分）。</div></section>
 <section id="collection" class="view"><div class="section">FIELD ENCYCLOPEDIA <span id="bookCount" class="muted">0 / 10</span></div><div class="progress"><span id="bookBar"></span></div><p class="muted">発見したものは図鑑に永久登録。重複発見は研究協力金になります。</p><div class="grid" id="catalog"></div></section>
 <section id="museum" class="view"><div class="section">MUSEUM MANAGEMENT <span class="muted">自動経営</span></div><div class="panel"><div class="row"><b>🏛️ 展示室</b><span class="tag">LEVEL <span id="room">1</span></span></div><p class="muted">展示品が増えるほど来館者と収益が増加します。</p><div class="row"><span class="muted">展示中の収集品</span><b id="displayed">0</b></div><div class="row"><span class="muted">収益 / 時間</span><b id="museumRate">4 G</b></div><button class="btn primary wide" data-action="upgrade" id="upgrade">展示室を拡張 — 100 G</button></div></section>
-<section id="settings" class="view"><div class="section">ARCHIVE SETTINGS</div><div class="panel"><b>セーブデータ</b><p class="muted">このブラウザに自動保存されます。念のため書き出しも利用できます。</p><button class="btn" data-action="export">データを書き出す</button><button class="btn" data-action="import">読み込む</button><input id="file" type="file" accept="application/json" hidden></div><div class="panel"><b>ゲームについて</b><p class="muted">FANTASIA ARCHIVE v0.2 · 操作・探索・保存の確認用プロトタイプ</p><button class="btn" data-action="reset">最初からやり直す</button></div></section>
+<section id="settings" class="view"><div class="section">ARCHIVE SETTINGS</div><div class="panel"><b>セーブデータ</b><p class="muted">このブラウザに自動保存されます。念のため書き出しも利用できます。</p><button class="btn" data-action="export">データを書き出す</button><button class="btn" data-action="import">読み込む</button><input id="file" type="file" accept="application/json" hidden></div><div class="panel"><b>ゲームについて</b><p class="muted">FANTASIA ARCHIVE v0.3 · 自動探索テスト版</p><button class="btn" data-action="reset">最初からやり直す</button></div></section>
 </main><div class="footer">A SMALL WORLD OF ENDLESS DISCOVERIES</div>
 </div>
 <nav class="tabs"><button class="active" data-tab="home"><span>🏛️</span>博物館</button><button data-tab="explore"><span>🧭</span>探索</button><button data-tab="collection"><span>📖</span>図鑑</button><button data-tab="museum"><span>🏗️</span>経営</button><button data-tab="settings"><span>⚙️</span>設定</button></nav>
 <script>
 (()=>{
 'use strict';
-const DURATION=30*1000, KEY='fantasiaArchiveSaveV2';
+const DURATION=30*1000, MAX_OFFLINE=24*60*60*1000, KEY='fantasiaArchiveSaveV2';
 const catalog=[
 {id:'moonrabbit',name:'月光ウサギ',kind:'幻獣',emoji:'🐇',rarity:'RARE',chance:8,desc:'月明かりを浴びると毛並みが淡く輝く。'},
 {id:'mossfox',name:'苔むすキツネ',kind:'幻獣',emoji:'🦊',rarity:'COMMON',chance:22,desc:'森の地面に溶け込む緑色の毛を持つ。'},
@@ -59,35 +59,84 @@ const catalog=[
 {id:'rootrelic',name:'根源の護符',kind:'遺物',emoji:'📿',rarity:'EPIC',chance:2,desc:'大樹の根から見つかった古い護符。'},
 {id:'forestspirit',name:'森の精霊',kind:'幻獣',emoji:'🧚',rarity:'LEGENDARY',chance:1,desc:'森そのものの記憶を宿すと言われる存在。'}
 ];
-const fresh=()=>({gold:120,found:[],room:1,level:1,exploreEnd:0,pending:0,log:[],started:Date.now(),last:Date.now()});
+const fresh=()=>({gold:120,found:[],room:1,level:1,exploreEnd:0,autoExplore:true,pending:0,log:[],started:Date.now(),last:Date.now()});
 let state=load();
-function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');return s?{...fresh(),...s}:fresh()}catch(e){return fresh()}}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');return s?{...fresh(),...s,autoExplore:s.autoExplore!==false}:fresh()}catch(e){return fresh()}}
 function save(){state.last=Date.now();try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){toast('保存できません。ブラウザの保存領域を確認してください。')}}
 function el(id){return document.getElementById(id)}
 function fmt(n){return Math.floor(n).toLocaleString('ja-JP')}
 function rate(){return state.room*4+state.found.length*1.5}
 function visitors(){return state.room*35+state.found.length*12}
-function toast(msg){const n=el('toast')||document.createElement('div');n.id='toast';n.textContent=msg;n.style.cssText='position:fixed;left:12px;right:12px;bottom:82px;padding:12px;background:#354f43;border:1px solid #a4b68a;border-radius:9px;z-index:20;text-align:center;font-size:12px';if(!n.parentNode)document.body.appendChild(n);clearTimeout(toast.t);toast.t=setTimeout(()=>n.remove(),2600)}
-function log(msg){state.log.unshift(msg);state.log=state.log.slice(0,5)}
+function toast(msg){const n=el('toast')||document.createElement('div');n.id='toast';n.textContent=msg;n.style.cssText='position:fixed;left:12px;right:12px;bottom:82px;padding:12px;background:#354f43;border:1px solid #a4b68a;border-radius:9px;z-index:20;text-align:center;font-size:12px';if(!n.parentNode)document.body.appendChild(n);clearTimeout(toast.t);toast.t=setTimeout(()=>n.remove(),2800)}
+function log(msg){state.log.unshift(msg);state.log=state.log.slice(0,8)}
 function pick(){let sum=catalog.reduce((a,x)=>a+x.chance,0),r=Math.random()*sum;for(const x of catalog){r-=x.chance;if(r<=0)return x}return catalog[0]}
-function startExplore(){if(state.exploreEnd>Date.now()){switchTab('explore');toast('探索隊はすでに出発しています');return}state.exploreEnd=Date.now()+DURATION;log('探索隊を古代森林へ派遣した。');save();render();toast('探索隊が出発しました！')}
-function claim(){if(!state.exploreEnd||Date.now()<state.exploreEnd)return;const item=pick();let msg;if(!state.found.includes(item.id)){state.found.push(item.id);msg='新発見：'+item.name+'！図鑑に登録されました。'}else{state.gold+=18;msg=item.name+'を再発見。研究協力金18 Gを獲得。'}state.gold+=25;state.pending+=25;state.exploreEnd=0;log(msg);log('探索報酬：25 G');save();render();toast(msg+' +25 G')}
+function completeExpedition(){
+ const item=pick();let msg;
+ if(!state.found.includes(item.id)){state.found.push(item.id);msg='新発見：'+item.name+'！図鑑に登録されました。'}
+ else{state.gold+=18;msg=item.name+'を再発見。研究協力金18 Gを獲得。'}
+ state.gold+=25;log(msg);log('探索報酬：25 Gを自動獲得');
+}
+function advance(now){
+ const previous=state.last||now;
+ const elapsed=Math.max(0,Math.min(MAX_OFFLINE,now-previous));
+ state.pending+=rate()*elapsed/3600000;
+ let completed=0;
+ if(state.exploreEnd>0 && state.exploreEnd<=now){
+   const effectiveStart=Math.max(state.exploreEnd,now-MAX_OFFLINE);
+   completed=Math.floor(Math.max(0,now-effectiveStart)/DURATION)+1;
+   if(!state.autoExplore) completed=1;
+   // Bound processing to one day of offline progress.
+   completed=Math.min(completed,Math.ceil(MAX_OFFLINE/DURATION));
+   for(let i=0;i<completed;i++) completeExpedition();
+   if(state.autoExplore){
+     state.exploreEnd=effectiveStart+completed*DURATION;
+     if(state.exploreEnd<=now) state.exploreEnd=now+DURATION;
+   } else {
+     state.exploreEnd=0;
+   }
+   if(completed>0) log(completed+'回の探索を自動完了しました。');
+ }
+ state.last=now;
+ return completed;
+}
+function startExplore(){
+ if(state.exploreEnd>Date.now()){switchTab('explore');toast('探索隊はすでに活動しています');return}
+ state.exploreEnd=Date.now()+DURATION;
+ log('探索隊を古代森林へ派遣した。');save();render();toast('探索隊が出発しました！');
+}
+function toggleAuto(){
+ state.autoExplore=!state.autoExplore;
+ if(state.autoExplore && !state.exploreEnd){state.exploreEnd=Date.now()+DURATION;log('自動探索を再開。探索隊が出発した。')}
+ else if(!state.autoExplore){log('自動再出発を停止。現在の探索完了後に待機します。')}
+ save();render();toast(state.autoExplore?'自動探索をONにしました':'自動探索をOFFにしました');
+}
 function collect(){const n=Math.floor(state.pending);if(n<=0){toast('回収できる収益はまだありません');return}state.gold+=n;state.pending-=n;log('博物館の収益 '+n+' G を回収した。');save();render();toast(n+' Gを回収しました')}
 function upgrade(){const cost=state.room*100;if(state.gold<cost){toast('ゴールドが足りません');return}state.gold-=cost;state.room++;state.level=Math.max(state.level,state.room);log('展示室を拡張した！');save();render();toast('展示室がレベル'+state.room+'になりました！')}
 function switchTab(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===id))}
-function render(){el('gold').textContent=fmt(state.gold)+' G';el('count').textContent=state.found.length+' / 10';el('visitors').textContent=fmt(visitors());el('day').textContent=Math.max(1,Math.floor((Date.now()-state.started)/86400000)+1);el('level').textContent=state.level;el('pending').textContent=fmt(state.pending)+' G';el('rate').textContent='現在の収益：'+rate().toFixed(1)+' G / 時間';el('room').textContent=state.room;el('displayed').textContent=state.found.length;el('museumRate').textContent=rate().toFixed(1)+' G';el('upgrade').textContent='展示室を拡張 — '+state.room*100+' G';el('upgrade').disabled=state.gold<state.room*100;
-const active=state.exploreEnd>Date.now();el('expTitle').textContent=active?'探索隊が活動中':'探索隊は待機中';el('expStatus').textContent=active?'EXPLORING':'READY';el('expText').textContent=active?'古代森林を調査しています。完了すると報告を受け取れます。':'探索に出発すると、発見物を持ち帰ります。';el('expTime').textContent=active?'残り '+Math.ceil((state.exploreEnd-Date.now())/1000)+' 秒':'探索時間：30秒（テスト用）';el('expBar').style.width=active?Math.max(0,100-(state.exploreEnd-Date.now())/DURATION*100)+'%':'0%';document.querySelectorAll('[data-action="explore"]').forEach(b=>{b.textContent=active?'探索状況を見る':'探索に出発';b.disabled=active});
-el('bookCount').textContent=state.found.length+' / 10';el('bookBar').style.width=state.found.length*10+'%';el('catalog').innerHTML=catalog.map(x=>{const f=state.found.includes(x.id);return `<article class="item"><div class="row"><span class="tag">${f?x.kind:'???'}</span><span class="muted">${f?x.rarity:'未発見'}</span></div><div class="sprite ${f?'':'hidden'}">${f?x.emoji:'❔'}</div><b>${f?x.name:'？？？？'}</b><div class="muted">${f?x.desc:'探索で発見しよう。'}</div></article>`}).join('');
-el('recent').innerHTML=state.log.length?'<div class="log">'+state.log.map(x=>'› '+x).join('<br>')+'</div>':'<div class="muted">まだ発見はありません。探索隊を送り出そう！</div>';
-el('offline').hidden=state.pending<1;el('offline').textContent='博物館が営業していました。未回収収益：'+fmt(state.pending)+' G';
+function render(){
+ el('gold').textContent=fmt(state.gold)+' G';el('count').textContent=state.found.length+' / 10';el('visitors').textContent=fmt(visitors());el('day').textContent=Math.max(1,Math.floor((Date.now()-state.started)/86400000)+1);el('level').textContent=state.level;el('pending').textContent=fmt(state.pending)+' G';el('rate').textContent='現在の収益：'+rate().toFixed(1)+' G / 時間';el('room').textContent=state.room;el('displayed').textContent=state.found.length;el('museumRate').textContent=rate().toFixed(1)+' G';el('upgrade').textContent='展示室を拡張 — '+state.room*100+' G';el('upgrade').disabled=state.gold<state.room*100;
+ const active=state.exploreEnd>Date.now();
+ el('expTitle').textContent=active?'探索隊が活動中':'探索隊は待機中';el('expStatus').textContent=active?(state.autoExplore?'AUTO':'ONE RUN'):'READY';
+ el('expText').textContent=active?(state.autoExplore?'古代森林を探索中。完了すると報酬を自動処理して次の探索へ出発します。':'探索中です。完了後は待機します。'):(state.autoExplore?'自動探索ON。探索隊は次の出発を待っています。':'自動探索OFF。手動で出発できます。');
+ el('expTime').textContent=active?'残り '+Math.ceil((state.exploreEnd-Date.now())/1000)+' 秒':'探索時間：30秒（テスト用）';
+ el('expBar').style.width=active?Math.max(0,100-(state.exploreEnd-Date.now())/DURATION*100)+'%':'0%';
+ document.querySelectorAll('[data-action="explore"]').forEach(b=>{b.textContent=active?'探索状況を見る':'探索に出発';b.disabled=active});
+ ['autoToggle','autoToggleExplore'].forEach(id=>{const b=el(id);if(b)b.textContent=state.autoExplore?'自動探索を停止':'自動探索を開始'});
+ el('autoLabel').textContent='自動再出発：'+(state.autoExplore?'ON':'OFF');
+ el('autoExplain').textContent=state.autoExplore?'自動探索ON：発見・報酬処理後、次の探索へ自動で出発します。':'自動探索OFF：現在の探索が終わると待機します。';
+ el('bookCount').textContent=state.found.length+' / 10';el('bookBar').style.width=state.found.length*10+'%';
+ el('catalog').innerHTML=catalog.map(x=>{const f=state.found.includes(x.id);return `<article class="item"><div class="row"><span class="tag">${f?x.kind:'???'}</span><span class="muted">${f?x.rarity:'未発見'}</span></div><div class="sprite ${f?'':'hidden'}">${f?x.emoji:'❔'}</div><b>${f?x.name:'？？？？'}</b><div class="muted">${f?x.desc:'探索で発見しよう。'}</div></article>`}).join('');
+ el('recent').innerHTML=state.log.length?'<div class="log">'+state.log.map(x=>'› '+x).join('<br>')+'</div>':'<div class="muted">まだ発見はありません。探索隊を送り出そう！</div>';
+ el('offline').hidden=state.pending<1;el('offline').textContent='博物館が営業していました。未回収収益：'+fmt(state.pending)+' G';
 }
-function tick(){const now=Date.now(),elapsed=Math.max(0,Math.min(86400000,now-(state.last||now)));state.pending+=rate()*elapsed/3600000;if(state.exploreEnd&&now>=state.exploreEnd){claim();return}state.last=now;render();save()}
 function exportSave(){const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='fantasia-archive-save.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('セーブデータを書き出しました')}
-function importSave(file){const reader=new FileReader();reader.onload=()=>{try{const data=JSON.parse(reader.result);if(!Array.isArray(data.found)||typeof data.gold!=='number')throw Error();state={...fresh(),...data};save();render();toast('セーブデータを読み込みました')}catch(e){toast('ファイル形式が正しくありません')}};reader.readAsText(file)}
-document.addEventListener('click',e=>{const tab=e.target.closest('[data-tab]');if(tab){switchTab(tab.dataset.tab);return}const b=e.target.closest('[data-action]');if(!b)return;switch(b.dataset.action){case'explore':startExplore();break;case'collect':collect();break;case'upgrade':upgrade();break;case'export':exportSave();break;case'import':el('file').click();break;case'reset':if(confirm('セーブデータを削除して最初から始めますか？')){state=fresh();save();render();toast('最初から始めました')}break}});
+function importSave(file){const reader=new FileReader();reader.onload=()=>{try{const data=JSON.parse(reader.result);if(!Array.isArray(data.found)||typeof data.gold!=='number')throw Error();state={...fresh(),...data,autoExplore:data.autoExplore!==false};save();render();toast('セーブデータを読み込みました')}catch(e){toast('ファイル形式が正しくありません')}};reader.readAsText(file)}
+document.addEventListener('click',e=>{const tab=e.target.closest('[data-tab]');if(tab){switchTab(tab.dataset.tab);return}const b=e.target.closest('[data-action]');if(!b)return;switch(b.dataset.action){case'explore':startExplore();break;case'toggleAuto':toggleAuto();break;case'collect':collect();break;case'upgrade':upgrade();break;case'export':exportSave();break;case'import':el('file').click();break;case'reset':if(confirm('セーブデータを削除して最初から始めますか？')){state=fresh();save();render();toast('最初から始めました')}break}});
 el('file').addEventListener('change',e=>{if(e.target.files[0])importSave(e.target.files[0]);e.target.value=''});
-const now=Date.now(),away=Math.max(0,Math.min(86400000,now-(state.last||now)));state.pending+=rate()*away/3600000;state.last=now;if(state.exploreEnd&&now>=state.exploreEnd)claim();else{save();render()}
-setInterval(tick,1000);
+const completed=advance(Date.now());if(completed)toast(completed+'回の探索結果を自動反映しました');
+if(state.autoExplore && !state.exploreEnd){state.exploreEnd=Date.now()+DURATION;log('自動探索を開始。探索隊が出発した。')}
+save();render();
+setInterval(()=>{const n=advance(Date.now());save();render();if(n)toast(n+'回の探索を自動完了しました')},1000);
 if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
 })();
 </script>
